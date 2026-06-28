@@ -3,7 +3,13 @@
 import Header from '@/app/components/Header';
 import Sidebar from '@/app/components/Sidebar';
 
-export default function TestConnectionPage() {
+export default function TestConnectionPage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  const { locale } = params;
+
   const handleTestConnection = () => {
     alert('Test Connection button clicked - functionality to be implemented');
   };
@@ -15,12 +21,12 @@ export default function TestConnectionPage() {
   return (
     <div className="flex h-screen w-full bg-white dark:bg-black">
       {/* Sidebar */}
-      <Sidebar />
+      <Sidebar locale={locale} />
 
       {/* Main content area */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <Header />
+        <Header locale={locale} />
 
         {/* Main scrollable content */}
         <main className="flex-1 overflow-auto bg-white dark:bg-black p-8">
