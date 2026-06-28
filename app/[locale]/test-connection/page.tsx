@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Header from '@/app/components/Header';
-import Sidebar from '@/app/components/Sidebar';
+import Header from "@/app/components/Header";
+import Sidebar from "@/app/components/Sidebar";
 
 export default function TestConnectionPage({
   params,
@@ -11,11 +11,11 @@ export default function TestConnectionPage({
   const { locale } = params;
 
   const handleTestConnection = () => {
-    alert('Test Connection button clicked - functionality to be implemented');
+    alert("Test Connection button clicked - functionality to be implemented");
   };
 
   const handleClear = () => {
-    alert('Clear button clicked - functionality to be implemented');
+    alert("Clear button clicked - functionality to be implemented");
   };
 
   return (
@@ -37,8 +37,9 @@ export default function TestConnectionPage({
                 Test Contentful Connection
               </h2>
               <p className="text-lg text-slate-600 dark:text-slate-400">
-                This page allows you to test the connection to your Contentful CMS instance.
-                Enter your credentials below and click "Test Connection" to verify the connection works.
+                This page allows you to test the connection to your Contentful
+                CMS instance. Enter your credentials below and click &quot;Test
+                Connection&quot; to verify the connection works.
               </p>
             </div>
 
@@ -87,8 +88,9 @@ export default function TestConnectionPage({
             {/* Help text */}
             <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-950 border-l-4 border-blue-500 rounded">
               <p className="text-sm text-blue-900 dark:text-blue-100">
-                <strong>Note:</strong> All buttons and forms are non-functional placeholders.
-                This is a UI-only proof of concept. Implementation to be added in future phases.
+                <strong>Note:</strong> All buttons and forms are non-functional
+                placeholders. This is a UI-only proof of concept. Implementation
+                to be added in future phases.
               </p>
             </div>
           </div>

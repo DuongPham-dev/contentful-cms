@@ -23,13 +23,17 @@ export default function Sidebar({ locale = 'en' }: SidebarProps) {
           Test Connection
         </Link>
 
+        <Link
+          href={`/${locale}/todos`}
+          className="flex items-center px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 font-medium transition-colors hover:bg-slate-200 dark:hover:bg-slate-800"
+        >
+          Todos
+        </Link>
+
         {/* Placeholder for future menu items */}
         <div className="pt-4 space-y-2 opacity-50">
           <div className="flex items-center px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 text-sm">
             Settings (Coming soon)
-          </div>
-          <div className="flex items-center px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 text-sm">
-            Content (Coming soon)
           </div>
         </div>
       </nav>
