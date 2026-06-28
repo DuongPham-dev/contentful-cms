@@ -20,9 +20,12 @@ export function middleware(request: NextRequest) {
   const segments = pathname.split('/').filter(Boolean);
   const locale = segments[0];
 
-  // If no locale or invalid locale, redirect to /en + original path
+  // If no locale or invalid locale, redirect to /en + remaining path
   if (!locale || !SUPPORTED_LOCALES.includes(locale)) {
-    const redirectPath = `/${DEFAULT_LOCALE}${pathname}`;
+    // Remove the first segment (invalid locale) from pathname
+    const pathSegments = pathname.split('/').filter(Boolean);
+    const remainingPath = pathSegments.slice(1).join('/');
+    const redirectPath = `/${DEFAULT_LOCALE}${remainingPath ? '/' + remainingPath : ''}`;
     return NextResponse.redirect(new URL(redirectPath, request.url));
   }
 
