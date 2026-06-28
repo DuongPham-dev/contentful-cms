@@ -1,6 +1,10 @@
 import Link from 'next/link';
 
-export default function Sidebar() {
+interface SidebarProps {
+  locale?: string;
+}
+
+export default function Sidebar({ locale = 'en' }: SidebarProps) {
   return (
     <aside className="w-60 flex-shrink-0 border-r border-gray-200 dark:border-gray-800 bg-slate-50 dark:bg-slate-950 flex flex-col">
       {/* Logo/Branding area */}
@@ -13,7 +17,7 @@ export default function Sidebar() {
       {/* Navigation menu */}
       <nav className="flex-1 px-4 py-6 space-y-2">
         <Link
-          href="/test-connection"
+          href={`/${locale}/test-connection`}
           className="flex items-center px-4 py-3 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-50 font-medium transition-colors hover:bg-slate-300 dark:hover:bg-slate-700"
         >
           Test Connection
