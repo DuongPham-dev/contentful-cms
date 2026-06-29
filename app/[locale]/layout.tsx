@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type React from 'react';
+import { Header } from './header';
 
 export const metadata: Metadata = {
   title: 'Contentful CMS Test',
@@ -17,6 +18,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
+        <Header />
         {children}
       </body>
     </html>
