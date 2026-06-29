@@ -1,12 +1,8 @@
-'use client';
+import { ClientProviders } from './contentful-provider';
+import { getTranslations } from '@/lib/get-translations';
 
-import { LanguageProvider } from '@/lib/language-context';
-import { ContentfulTranslationsProvider } from '@/lib/contentful-translations-context';
+export async function Providers({ children }: { children: React.ReactNode }) {
+  const translations = await getTranslations();
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <LanguageProvider>
-      <ContentfulTranslationsProvider>{children}</ContentfulTranslationsProvider>
-    </LanguageProvider>
-  );
+  return <ClientProviders translations={translations}>{children}</ClientProviders>;
 }

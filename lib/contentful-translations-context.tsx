@@ -1,8 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useLanguage, type Language } from './language-context';
-import { contentfulClient } from './contentful';
+import { createContext, useContext, ReactNode } from 'react';
+import { useLanguage } from './language-context';
 
 export interface TranslationEntry {
   key: string;
@@ -22,58 +21,34 @@ const ContentfulTranslationsContext = createContext<ContentfulTranslationsContex
   undefined
 );
 
-export function ContentfulTranslationsProvider({ children }: { children: ReactNode }) {
+export function ContentfulTranslationsProvider({
+  children,
+  initialTranslations = [],
+  initialError = null,
+}: {
+  children: ReactNode;
+  initialTranslations?: TranslationEntry[];
+  initialError?: string | null;
+}) {
   const { language } = useLanguage();
-  const [translations, setTranslations] = useState<TranslationEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchTranslations() {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const entries = await contentfulClient.getEntries({
-          content_type: 'translation',
-        });
-
-        const translationData = entries.items.map((item: any) => ({
-          key: item.fields.key,
-          value: item.fields.value,
-          'en-US': item.fields['en-US'] || '',
-          'vi-VN': item.fields['vi-VN'] || '',
-        }));
-
-        setTranslations(translationData);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to fetch translations');
-        console.error('Error fetching translations:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchTranslations();
-  }, []);
 
   const getTranslation = (key: string): string => {
-    const entry = translations.find((t) => t.key === key);
+    const entry = initialTranslations.find((t: TranslationEntry) => t.key === key);
     if (!entry) {
       console.warn(`Translation key not found: ${key}`);
       return key;
     }
 
-    const text = entry[language];
+    const text = entry[language as 'en-US' | 'vi-VN'];
     return text || entry['en-US'] || key;
   };
 
   return (
     <ContentfulTranslationsContext.Provider
       value={{
-        translations,
-        isLoading,
-        error,
+        translations: initialTranslations,
+        isLoading: false,
+        error: initialError,
         getTranslation,
       }}
     >
