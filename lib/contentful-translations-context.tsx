@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { createContext, useContext, ReactNode } from 'react';
-import { useLanguage } from './language-context';
+import { createContext, useContext, ReactNode } from "react";
+import { useLanguage } from "./language-context";
 
 export interface TranslationEntry {
   key: string;
   value: string;
-  'en-US': string;
-  'vi-VN': string;
+  "en-US": string;
+  "vi-VN": string;
 }
 
 interface ContentfulTranslationsContextType {
@@ -17,9 +17,9 @@ interface ContentfulTranslationsContextType {
   getTranslation: (key: string) => string;
 }
 
-const ContentfulTranslationsContext = createContext<ContentfulTranslationsContextType | undefined>(
-  undefined
-);
+const ContentfulTranslationsContext = createContext<
+  ContentfulTranslationsContextType | undefined
+>(undefined);
 
 export function ContentfulTranslationsProvider({
   children,
@@ -32,15 +32,22 @@ export function ContentfulTranslationsProvider({
 }) {
   const { language } = useLanguage();
 
+  console.log({
+    initialTranslations,
+  });
+
   const getTranslation = (key: string): string => {
-    const entry = initialTranslations.find((t: TranslationEntry) => t.key === key);
+    const entry = initialTranslations.find(
+      (t: TranslationEntry) => t.key === key,
+    );
     if (!entry) {
       console.warn(`Translation key not found: ${key}`);
       return key;
     }
 
-    const text = entry[language as 'en-US' | 'vi-VN'];
-    return text || entry['en-US'] || key;
+    const text = entry[language as "en-US" | "vi-VN"];
+
+    return text || entry["en-US"] || key;
   };
 
   return (
@@ -61,7 +68,7 @@ export function useContentfulTranslations() {
   const context = useContext(ContentfulTranslationsContext);
   if (!context) {
     throw new Error(
-      'useContentfulTranslations must be used within ContentfulTranslationsProvider'
+      "useContentfulTranslations must be used within ContentfulTranslationsProvider",
     );
   }
   return context;

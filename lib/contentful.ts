@@ -1,11 +1,11 @@
-import { createClient } from 'contentful';
+import { createClient } from "contentful";
 
-const spaceId = process.env.CONTENTFUL_SPACE_ID;
-const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN;
+const spaceId = process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID;
+const accessToken = process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN;
 
 if (!spaceId || !accessToken) {
   throw new Error(
-    'Missing Contentful credentials. Please add CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN to .env.local'
+    "Missing Contentful credentials. Please add CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN to .env.local",
   );
 }
 
